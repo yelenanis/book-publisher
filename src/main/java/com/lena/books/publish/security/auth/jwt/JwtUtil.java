@@ -1,4 +1,4 @@
-package com.lena.books.publish.auth.jwt;
+package com.lena.books.publish.security.auth.jwt;
 
 import com.lena.books.publish.exception.JwtKeyGenerationException;
 import io.jsonwebtoken.Claims;

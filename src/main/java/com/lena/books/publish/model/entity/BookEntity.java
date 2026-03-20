@@ -10,6 +10,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.FetchType;
+import lombok.Builder;
 import lombok.NoArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -25,6 +26,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString(exclude = "author")
+@Builder
 public class BookEntity {
 
     @Id
@@ -39,6 +41,7 @@ public class BookEntity {
     private BigDecimal price;
 
     @Lob
+    @Column(name = "cover_image")
     private byte[] coverImage;
 
     @ManyToOne(fetch = FetchType.LAZY)

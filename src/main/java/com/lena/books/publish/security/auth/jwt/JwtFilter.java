@@ -1,4 +1,4 @@
-package com.lena.books.publish.auth.jwt;
+package com.lena.books.publish.security.auth.jwt;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

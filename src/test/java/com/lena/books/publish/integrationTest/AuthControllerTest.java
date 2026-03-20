@@ -1,8 +1,8 @@
 package com.lena.books.publish.integrationTest;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.lena.books.publish.auth.jwt.JwtUtil;
-import com.lena.books.publish.auth.AuthRequest;
+import com.lena.books.publish.security.auth.jwt.JwtUtil;
+import com.lena.books.publish.security.auth.AuthRequest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;

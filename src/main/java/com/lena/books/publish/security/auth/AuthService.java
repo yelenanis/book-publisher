@@ -1,6 +1,6 @@
-package com.lena.books.publish.auth;
+package com.lena.books.publish.security.auth;
 
-import com.lena.books.publish.auth.jwt.JwtUtil;
+import com.lena.books.publish.security.auth.jwt.JwtUtil;
 import com.lena.books.publish.model.entity.UserSecretsEntity;
 import com.lena.books.publish.model.entity.UserEntity;
 import com.lena.books.publish.repository.UserRepository;

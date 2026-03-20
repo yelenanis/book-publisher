@@ -1,4 +1,4 @@
-package com.lena.books.publish.auth;
+package com.lena.books.publish.security.auth;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;

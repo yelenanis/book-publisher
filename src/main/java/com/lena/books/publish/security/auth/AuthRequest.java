@@ -1,4 +1,4 @@
-package com.lena.books.publish.auth;
+package com.lena.books.publish.security.auth;
 
 import lombok.Builder;
 import lombok.Getter;
