@@ -1,7 +1,6 @@
 package com.lena.books.publish.integrationTest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lena.books.publish.model.entity.BookEntity;
 import com.lena.books.publish.model.request.CreateUpdateBookRequest;
 import com.lena.books.publish.model.response.BookResponse;
@@ -12,13 +11,9 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -38,25 +33,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
-@SpringBootTest
-@AutoConfigureMockMvc
 @ActiveProfiles("test")
-class BookIntegrationTest {
-
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private ObjectMapper objectMapper;
+class BookIntegrationTests extends IntegrationTest {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    @Autowired
-    private BCryptPasswordEncoder passwordEncoder;
-
     @BeforeEach
     void setUp() {
+        jdbcTemplate.execute("DELETE FROM user_roles");
         jdbcTemplate.execute("DELETE FROM books");
         jdbcTemplate.execute("DELETE FROM users");
         jdbcTemplate.execute("DELETE FROM user_sec");
@@ -210,6 +195,21 @@ class BookIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.title").value("New book"))
                 .andExpect(jsonPath("$.author").value("test_author"));
+    }
+
+    @Test
+    @DisplayName("User with non-publisher role is not allowed to publish a book")
+    @WithMockUser(username = "testUser", roles = "NONPUBLISHER")
+    void testPublish_wrongRoleUser() throws Exception {
+        //Arrange
+        final var bookToPublish = prepareNewBook();
+
+        //Act & Assert
+        mockMvc.perform(post("/books")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(bookToPublish)))
+                .andExpect(status().isForbidden())
+                .andExpect(content().string("Access Denied: You don't have permission to access this resource."));
     }
 
 

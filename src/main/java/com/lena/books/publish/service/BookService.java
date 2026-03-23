@@ -99,7 +99,7 @@ public class BookService {
             throw new ActionNotAllowedException("It is not allowed to remove the book of other publishers.");
         }
         bookRepository.delete(book);
-        return "Success";
+        return "You have successfully removed your book from our platform.";
     }
 
     private UserEntity getAuthenticatedUser(final String userName) {

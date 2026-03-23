@@ -6,6 +6,7 @@ import com.lena.books.publish.service.BookService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -58,6 +59,7 @@ public class BookController {
     }
 
     @PostMapping(produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
+    @PreAuthorize("!hasRole('NONPUBLISHER')")
     public ResponseEntity<BookResponse> publishBook(
             final Authentication authentication, @RequestBody final CreateUpdateBookRequest book) {
         final var username = authentication.getName();
