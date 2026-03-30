@@ -1,0 +1,47 @@
+# ==========================================
+# 1. IDE & Editors
+# ==========================================
+.idea/
+*.iml
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+bin/
+out/
+
+# ==========================================
+# 2. Build Tool (Maven)
+# ==========================================
+target/
+
+!.mvn/wrapper/maven-wrapper.jar
+!mvnw
+!mvnw.cmd
+
+# ==========================================
+# 3. Security & Environment (JWT, DB)
+# ==========================================
+.env
+.env.local
+src/main/resources/application-local.properties
+*.bak
+*.old
+
+# ==========================================
+# 4. Infrastructure & Docker
+# ==========================================
+pgdata/
+db-data/
+*.db
+docker-compose.override.yml
+
+# ==========================================
+# 5. Logs & OS
+# ==========================================
+logs/
+*.log
+.DS_Store
+Thumbs.db

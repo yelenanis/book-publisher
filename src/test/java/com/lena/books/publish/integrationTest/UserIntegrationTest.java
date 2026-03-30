@@ -4,6 +4,7 @@ import com.lena.books.publish.model.entity.UserEntity;
 import com.lena.books.publish.model.entity.UserSecretsEntity;
 import com.lena.books.publish.model.enums.UserRole;
 import com.lena.books.publish.model.request.UserRegisterRequest;
+import com.lena.books.publish.repository.BookRepository;
 import com.lena.books.publish.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -27,8 +28,12 @@ class UserIntegrationTest extends IntegrationTest {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private BookRepository bookRepository;
+
     @BeforeEach
     void setUp() {
+        bookRepository.deleteAll();
         userRepository.deleteAll();
     }
 

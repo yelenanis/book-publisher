@@ -34,17 +34,19 @@ public class UserService {
             final var registeredUser = userRepository.save(user);
             return "User %s successfully registered.".formatted(registeredUser.getAuthorPseudonym());
         } catch (DataIntegrityViolationException e) {
-            if (e.getMessage().contains("user_sec_username_key")) {
-                throw new DataConflictException("Registration failed. Username already exists. " +
-                        "Please choose a different username.");
-            } else if (e.getMessage().contains("users_author_pseudonym_key")) {
-                throw new DataConflictException("Registration failed. Author pseudonym already exists. " +
-                        "Please choose a different pseudonym.");
-            } else {
-                throw e;
-            }
+            handleConflict(user);
+            throw e;
         } catch (DataAccessException e) {
             return "Registration failed. Please try again later.";
+        }
+    }
+
+    private void handleConflict(UserEntity user) {
+        if (userRepository.existsBySecUsername(user.getSec().getUsername())) {
+            throw new DataConflictException("Registration failed. Username already exists.");
+        }
+        if (user.getAuthorPseudonym() != null && userRepository.existsByAuthorPseudonym(user.getAuthorPseudonym())) {
+            throw new DataConflictException("Registration failed. Author pseudonym already exists.");
         }
     }
 

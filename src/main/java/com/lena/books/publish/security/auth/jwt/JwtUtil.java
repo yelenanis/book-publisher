@@ -1,18 +1,15 @@
 package com.lena.books.publish.security.auth.jwt;
 
-import com.lena.books.publish.exception.JwtKeyGenerationException;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
-import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
-import java.security.NoSuchAlgorithmException;
-import java.util.Base64;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -21,19 +18,11 @@ import java.util.function.Function;
 
 @Component
 public class JwtUtil {
-
     private static final int TOKEN_EXPIRATION_PERIOD = 30 * 60 *1000;
-    private String secretKey = "";
 
-    public JwtUtil() {
-        try {
-            var keyGen = KeyGenerator.getInstance("HmacSHA256");
-            var sk = keyGen.generateKey();
-            secretKey = Base64.getEncoder().encodeToString(sk.getEncoded());
-        } catch (NoSuchAlgorithmException e) {
-            throw new JwtKeyGenerationException("Error initializing JWT key generator.", e);
-        }
-    }
+    @Value("${app.jwt.secret}")
+    private String secretKey;
+
 
     public String generateToken(final UserDetails userDetails) {
         Map<String, Object> claims = new HashMap<>();
